@@ -18,7 +18,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.lunar.player.feature.detail.DetailContent
+import com.lunar.player.feature.detail.DetailMockData
 import com.lunar.player.feature.home.HomeContent
+import com.lunar.player.feature.records.RecordsContent
 import com.lunar.player.ui.component.FloatingDock
 import com.lunar.player.ui.component.NavTab
 import com.lunar.player.ui.theme.LunarTheme
@@ -38,6 +41,8 @@ fun MainScreen(
     modifier: Modifier = Modifier,
 ) {
     var currentTab by remember { mutableStateOf(NavTab.HOME) }
+    // null 表示不显示详情页；非 null 表示正在看某部影片
+    var detailKey by remember { mutableStateOf<String?>(null) }
 
     LunarTheme(darkTheme = true) {
         val colors = LunarTheme.colors
@@ -48,20 +53,34 @@ fun MainScreen(
                 .background(colors.bg),
         ) {
             // ---------- 内容层 ----------
-            when (currentTab) {
-                NavTab.HOME -> HomeContent()
-                NavTab.SERVERS -> PlaceholderScreen("服务器")
-                NavTab.RECORDS -> PlaceholderScreen("记录")
-                NavTab.SETTINGS -> PlaceholderScreen("设置")
-            }
+            val dk = detailKey
+            if (dk != null) {
+                // 详情页（全屏，无底栏）
+                DetailContent(
+                    item = DetailMockData.byKey(dk),
+                    onBack = { detailKey = null },
+                    onPlay = { },
+                )
+            } else {
+                when (currentTab) {
+                    NavTab.HOME -> HomeContent(
+                        onHeroClick = { detailKey = it.key },
+                        onContinueClick = { detailKey = it.key },
+                        onPosterClick = { detailKey = it.key },
+                    )
+                    NavTab.SERVERS -> PlaceholderScreen("服务器")
+                    NavTab.RECORDS -> RecordsContent()
+                    NavTab.SETTINGS -> PlaceholderScreen("设置")
+                }
 
-            // ---------- 悬浮底栏 ----------
-            FloatingDock(
-                current = currentTab,
-                onTabSelected = { currentTab = it },
-                onSearchClick = { },
-                modifier = Modifier.align(Alignment.BottomCenter),
-            )
+                // ---------- 悬浮底栏（详情页不显示） ----------
+                FloatingDock(
+                    current = currentTab,
+                    onTabSelected = { currentTab = it },
+                    onSearchClick = { },
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                )
+            }
         }
     }
 }

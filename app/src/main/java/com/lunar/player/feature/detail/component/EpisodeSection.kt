@@ -112,7 +112,7 @@ fun EpisodeSection(
                     Text(
                         text = currentSeason.name,
                         fontSize = 10.5.sp,
-                        fontWeight = FontWeight.W650,
+                        fontWeight = FontWeight.W600,
                         color = colors.textPrimary,
                     )
                     Spacer(Modifier.width(5.dp))
@@ -216,7 +216,7 @@ private fun SeasonMenu(
                 Text(
                     text = s.name,
                     fontSize = 12.sp,
-                    fontWeight = FontWeight.W650,
+                    fontWeight = FontWeight.W600,
                     color = if (on) colors.accent else colors.textSecondary,
                 )
                 Text(

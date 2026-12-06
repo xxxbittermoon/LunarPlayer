@@ -102,7 +102,7 @@ fun HistoryList(
                     Text(
                         text = entry.title,
                         fontSize = 12.5.sp,
-                        fontWeight = FontWeight.W650,
+                        fontWeight = FontWeight.W600,
                         color = colors.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -160,7 +160,7 @@ fun CalendarView(
             Text(
                 text = "$year 年 $month 月",
                 fontSize = 15.sp,
-                fontWeight = FontWeight.W750,
+                fontWeight = FontWeight.W700,
                 color = colors.textPrimary,
             )
             Text(
@@ -176,7 +176,7 @@ fun CalendarView(
                 Text(
                     text = w,
                     fontSize = 10.sp,
-                    fontWeight = FontWeight.W650,
+                    fontWeight = FontWeight.W600,
                     color = colors.textTertiary,
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     modifier = Modifier
@@ -301,7 +301,7 @@ fun CalendarUpdateList(
                     Text(
                         text = update.title,
                         fontSize = 12.5.sp,
-                        fontWeight = FontWeight.W650,
+                        fontWeight = FontWeight.W600,
                         color = colors.textPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

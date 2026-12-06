@@ -228,7 +228,7 @@ private fun SegmentedControl(
                     Text(
                         text = label,
                         fontSize = 12.sp,
-                        fontWeight = FontWeight.W650,
+                        fontWeight = FontWeight.W600,
                         color = if (i == selected) colors.textPrimary else colors.textTertiary,
                     )
                 }

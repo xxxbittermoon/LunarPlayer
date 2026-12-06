@@ -206,7 +206,7 @@ private fun CastRow(cast: List<CastMember>) {
                 Text(
                     text = member.name,
                     fontSize = 10.5.sp,
-                    fontWeight = FontWeight.W650,
+                    fontWeight = FontWeight.W600,
                     color = colors.textPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

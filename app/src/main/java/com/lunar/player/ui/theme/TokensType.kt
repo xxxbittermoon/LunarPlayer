@@ -67,3 +67,15 @@ val LunarTypography = Typography(
     ),
 
 )
+/**
+ * ⚠️ 字重映射约束（AGENT-PLAYER §2.3）
+ *
+ * 设计稿用 650 / 750（CSS 支持 1-1000 连续值），
+ * 但 Compose 的 FontWeight 只有 W100~W900 九档。
+ *
+ * 映射规则：
+ *   650 -> W600
+ *   750 -> W700
+ *
+ * 写代码时直接用 W600 / W700，不要写 W650（编译不过）。
+ */

@@ -19,6 +19,9 @@ interface PendingReportDao {
     @Delete
     suspend fun delete(report: PendingReportEntity)
 
+    @Query("DELETE FROM pending_reports WHERE id = :id")
+    suspend fun deleteById(id: String)
+
     @Query("DELETE FROM pending_reports WHERE createdAt < :before")
     suspend fun deleteOlderThan(before: Long)
 

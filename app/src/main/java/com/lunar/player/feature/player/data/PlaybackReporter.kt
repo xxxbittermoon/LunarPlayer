@@ -3,6 +3,9 @@ package com.lunar.player.feature.player.data
 import com.lunar.player.core.database.dao.PendingReportDao
 import com.lunar.player.core.database.entity.PendingReportEntity
 import com.lunar.player.core.network.EmbyApi
+import com.lunar.player.core.network.PlayingBody
+import com.lunar.player.core.network.ProgressBody
+import com.lunar.player.core.network.StoppedBody
 import com.lunar.player.core.util.msToTicks
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -121,7 +124,7 @@ class PlaybackReporter @Inject constructor(
                     mediaSourceId = p.mediaSourceId,
                 )
                 if (ok) {
-                    pendingDao.delete(p.id)
+                    pendingDao.deleteById(p.id)
                 }
             }
         }

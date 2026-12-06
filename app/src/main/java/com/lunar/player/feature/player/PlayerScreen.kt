@@ -139,13 +139,17 @@ fun PlayerScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .pointerInput(Unit) {
-                    gestureDetector.detect(
-                        getDurationMs = { viewModel.uiState.value.durationMs },
-                        getPositionMs = { viewModel.uiState.value.positionMs },
-                        getBrightness = { viewModel.currentBrightness() },
-                        getVolume = { viewModel.currentVolume() },
-                        scope = this,
-                    )
+                    // detect 是 PointerInputScope 的扩展函数，
+                    // 必须用 with(gestureDetector) 进入它的作用域
+                    with(gestureDetector) {
+                        detect(
+                            getDurationMs = { viewModel.uiState.value.durationMs },
+                            getPositionMs = { viewModel.uiState.value.positionMs },
+                            getBrightness = { viewModel.currentBrightness() },
+                            getVolume = { viewModel.currentVolume() },
+                            scope = this@pointerInput,
+                        )
+                    }
                 },
             viewModel = viewModel,
         )

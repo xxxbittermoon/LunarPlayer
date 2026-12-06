@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.lunar.player.feature.player.PlayerUiState
 import com.lunar.player.ui.theme.LunarTheme
 
 /**
@@ -127,7 +128,7 @@ fun PlayerControls(
                 IconButtonLarge(onClick = onPrev) {
                     Icon(Icons.Rounded.SkipPrevious, "上一集", tint = Color.White)
                 }
-                IconButtonLarge(onClick = { onSeek((state.positionMs - 10_000).coerceAtLeast(0)) }) {
+                IconButtonLarge(onClick = { onSeek((state.positionMs - 10_000L).coerceAtLeast(0L)) }) {
                     Text("«10", color = Color.White, style = MaterialTheme.typography.labelSmall)
                 }
                 // 播放/暂停（主按钮，更大）
@@ -146,7 +147,7 @@ fun PlayerControls(
                         )
                     }
                 }
-                IconButtonLarge(onClick = { onSeek((state.positionMs + 10_000).coerceAtMost(state.durationMs)) }) {
+                IconButtonLarge(onClick = { onSeek((state.positionMs + 10_000L).coerceAtMost(state.durationMs)) }) {
                     Text("10»", color = Color.White, style = MaterialTheme.typography.labelSmall)
                 }
                 IconButtonLarge(onClick = onNext) {

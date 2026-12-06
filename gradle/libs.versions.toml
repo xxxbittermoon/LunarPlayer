@@ -9,8 +9,8 @@ ksp = "2.3.15"                 # KSP2 起版本号独立于 Kotlin
 coreKtx = "1.18.0"
 lifecycle = "2.10.0"
 activityCompose = "1.12.4"
-composeBom = "2026.09.00"
-navigationCompose = "2.10.2"
+composeBom = "2026.06.01"
+navigationCompose = "2.9.5"
 
 hilt = "2.58"
 hiltNavigationCompose = "1.3.0"
@@ -19,11 +19,11 @@ room = "2.8.5"
 datastore = "1.3.0"
 
 retrofit = "3.0.0"
-okhttp = "5.5.1"
+okhttp = "5.0.0"
 kotlinxSerialization = "1.13.0"
 coroutines = "1.11.0"
 
-coil = "3.6.3"
+coil = "3.5.0"
 media3 = "1.11.1"
 securityCrypto = "1.1.0"
 

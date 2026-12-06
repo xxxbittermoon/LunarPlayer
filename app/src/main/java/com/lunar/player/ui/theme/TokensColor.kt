@@ -7,7 +7,7 @@ import androidx.compose.ui.graphics.Color
  * 源文件：design/tokens.json
  * 重新生成：python3 build_tokens.py
  */
-object EmbyColorTokens {
+object LunarColorTokens {
 
     // ============ base ============
     val bgDark = Color(0xFF000000)

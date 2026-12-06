@@ -5,7 +5,7 @@ import androidx.compose.ui.unit.dp
 /**
  * 自动生成，请勿手改。源文件：design/tokens.json
  */
-object EmbyDimens {
+object LunarDimens {
 
     // ============ 间距 ============
     val spaceXxs = 2.dp

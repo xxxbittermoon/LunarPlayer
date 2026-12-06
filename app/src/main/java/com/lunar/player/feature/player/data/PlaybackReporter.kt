@@ -186,29 +186,29 @@ class PlaybackReporter @Inject constructor(
             Event.PLAYING -> api.reportPlaying(
                 serverId = serverId,
                 body = PlayingBody(
-                    itemId = itemId,
-                    playSessionId = playSessionId,
-                    mediaSourceId = mediaSourceId,
-                    positionTicks = msToTicks(positionMs),
+                    ItemId = itemId,
+                    PlaySessionId = playSessionId,
+                    MediaSourceId = mediaSourceId,
+                    PositionTicks = msToTicks(positionMs),
                 ),
             )
             Event.PROGRESS -> api.reportProgress(
                 serverId = serverId,
                 body = ProgressBody(
-                    itemId = itemId,
-                    playSessionId = playSessionId,
-                    mediaSourceId = mediaSourceId,
-                    positionTicks = msToTicks(positionMs),
-                    isPaused = false,
+                    ItemId = itemId,
+                    PlaySessionId = playSessionId,
+                    MediaSourceId = mediaSourceId,
+                    PositionTicks = msToTicks(positionMs),
+                    IsPaused = false,
                 ),
             )
             Event.STOPPED -> api.reportStopped(
                 serverId = serverId,
                 body = StoppedBody(
-                    itemId = itemId,
-                    playSessionId = playSessionId,
-                    mediaSourceId = mediaSourceId,
-                    positionTicks = msToTicks(positionMs),
+                    ItemId = itemId,
+                    PlaySessionId = playSessionId,
+                    MediaSourceId = mediaSourceId,
+                    PositionTicks = msToTicks(positionMs),
                 ),
             )
         }

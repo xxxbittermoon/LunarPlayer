@@ -5,7 +5,6 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -56,7 +55,6 @@ class PlayerGestureDetector(
         getPositionMs: () -> Long,
         getBrightness: () -> Float,
         getVolume: () -> Float,
-        scope: CoroutineScope,
     ) = coroutineScope {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
@@ -152,7 +150,7 @@ class PlayerGestureDetector(
                         }
                     } else {
                         // 第一次点击 → 等 280ms 看有没有第二次
-                        tapJob = scope.launch {
+                        tapJob = launch {
                             delay(DOUBLE_TAP_TIMEOUT_MS)
                             tapJob = null
                             onSingleTap()

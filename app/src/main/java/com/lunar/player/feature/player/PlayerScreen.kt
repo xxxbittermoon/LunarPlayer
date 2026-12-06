@@ -147,7 +147,6 @@ fun PlayerScreen(
                             getPositionMs = { viewModel.uiState.value.positionMs },
                             getBrightness = { viewModel.currentBrightness() },
                             getVolume = { viewModel.currentVolume() },
-                            scope = this@pointerInput,
                         )
                     }
                 },

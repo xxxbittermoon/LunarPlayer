@@ -93,7 +93,7 @@ private fun HeroSection(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(LunarTheme.dimens.HeroHeight)
+            .height(LunarTheme.dimens.heroHeight)
             .background(Brush.verticalGradient(hero.colors)),
     ) {
         // 底部渐变压暗，让文字可读
@@ -205,15 +205,15 @@ private fun ContinueWatchingSection(modifier: Modifier = Modifier) {
     Column(modifier) {
         SectionHeader(title = "继续观看", action = "全部")
         LazyRow(
-            contentPadding = PaddingValues(horizontal = LunarTheme.dimens.ScreenPadding),
-            horizontalArrangement = Arrangement.spacedBy(LunarTheme.dimens.CardGap),
+            contentPadding = PaddingValues(horizontal = LunarTheme.dimens.spaceScreen),
+            horizontalArrangement = Arrangement.spacedBy(LunarTheme.dimens.cardToCard),
         ) {
             items(demoResume) { item ->
-                Column(Modifier.width(LunarTheme.dimens.ContinueCardWidth)) {
+                Column(Modifier.width(LunarTheme.dimens.continueWidth)) {
                     Box(
                         Modifier
-                            .width(LunarTheme.dimens.ContinueCardWidth)
-                            .height(LunarTheme.dimens.ContinueCardHeight)
+                            .width(LunarTheme.dimens.continueWidth)
+                            .height(LunarTheme.dimens.continueHeight)
                             .clip(RoundedCornerShape(14.dp))
                             .background(colors.cardHigh)
                     ) {
@@ -274,8 +274,8 @@ private fun MyMediaSection(modifier: Modifier = Modifier) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = LunarTheme.dimens.ScreenPadding),
-                horizontalArrangement = Arrangement.spacedBy(LunarTheme.dimens.RowGap),
+                    .padding(horizontal = LunarTheme.dimens.spaceScreen),
+                horizontalArrangement = Arrangement.spacedBy(LunarTheme.dimens.rowToRow),
             ) {
                 rowItems.forEach { lib ->
                     Box(
@@ -319,7 +319,7 @@ private fun MyMediaSection(modifier: Modifier = Modifier) {
                 }
                 if (rowItems.size == 1) Spacer(Modifier.weight(1f))
             }
-            Spacer(Modifier.height(LunarTheme.dimens.RowGap))
+            Spacer(Modifier.height(LunarTheme.dimens.rowToRow))
         }
     }
 }
@@ -333,15 +333,15 @@ private fun LibraryRailSection(title: String, count: String, modifier: Modifier 
     Column(modifier) {
         SectionHeader(title = title, action = "全部", badge = count)
         LazyRow(
-            contentPadding = PaddingValues(horizontal = LunarTheme.dimens.ScreenPadding),
-            horizontalArrangement = Arrangement.spacedBy(LunarTheme.dimens.CardGap),
+            contentPadding = PaddingValues(horizontal = LunarTheme.dimens.spaceScreen),
+            horizontalArrangement = Arrangement.spacedBy(LunarTheme.dimens.cardToCard),
         ) {
             items((1..8).toList()) { index ->
-                Column(Modifier.width(LunarTheme.dimens.PosterWidth)) {
+                Column(Modifier.width(LunarTheme.dimens.posterWidth)) {
                     Box(
                         Modifier
-                            .width(LunarTheme.dimens.PosterWidth)
-                            .height(LunarTheme.dimens.PosterHeight)
+                            .width(LunarTheme.dimens.posterWidth)
+                            .height(LunarTheme.dimens.posterHeight)
                             .clip(RoundedCornerShape(12.dp))
                             .background(colors.cardHigh)
                     )
@@ -372,7 +372,7 @@ private fun ThemeSwitcherCard(
     Column(
         modifier
             .fillMaxWidth()
-            .padding(horizontal = LunarTheme.dimens.ScreenPadding, vertical = 20.dp)
+            .padding(horizontal = LunarTheme.dimens.spaceScreen, vertical = 20.dp)
             .clip(RoundedCornerShape(18.dp))
             .background(colors.card)
             .padding(16.dp),
@@ -441,7 +441,7 @@ private fun CircleIconButton(icon: @Composable () -> Unit, modifier: Modifier = 
     val colors = LunarTheme.colors
     Box(
         modifier = modifier
-            .size(LunarTheme.dimens.IconButtonSize)
+            .size(LunarTheme.dimens.iconButtonSize)
             .clip(RoundedCornerShape(999.dp))
             .background(colors.bgElevated.copy(alpha = 0.9f)),
         contentAlignment = Alignment.Center,
@@ -508,8 +508,8 @@ private fun SectionHeader(
         modifier = modifier
             .fillMaxWidth()
             .padding(
-                start = LunarTheme.dimens.ScreenPadding,
-                end = LunarTheme.dimens.ScreenPadding,
+                start = LunarTheme.dimens.spaceScreen,
+                end = LunarTheme.dimens.spaceScreen,
                 top = 22.dp,
                 bottom = 12.dp,
             ),

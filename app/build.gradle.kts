@@ -24,7 +24,7 @@ val hasReleaseKey = envOrProp("KEYSTORE_PASSWORD") != null &&
 
 android {
     namespace = "com.lunar.player"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.lunar.player"

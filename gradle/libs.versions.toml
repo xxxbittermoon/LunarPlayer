@@ -3,8 +3,8 @@
 
 [versions]
 agp = "8.13.2"
-kotlin = "2.3.21"
-ksp = "2.3.15"                 # KSP2 起版本号独立于 Kotlin
+kotlin = "2.2.21"
+ksp = "2.2.21-2.0.5"                 # KSP2 起版本号独立于 Kotlin
 
 coreKtx = "1.18.0"
 lifecycle = "2.10.0"

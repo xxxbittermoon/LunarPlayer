@@ -62,7 +62,7 @@ private fun BottomBarPlaceholder(modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .navigationBarsPadding()
             .padding(horizontal = 12.dp, vertical = 10.dp)
-            .height(LunarTheme.dimens.TabBarHeight)
+            .height(LunarTheme.dimens.tabBarHeight)
             .background(colors.bgElevated, RoundedCornerShape(24.dp)),
         verticalAlignment = Alignment.CenterVertically,
     ) {

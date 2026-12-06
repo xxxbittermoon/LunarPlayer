@@ -7,25 +7,25 @@ import androidx.compose.ui.graphics.Color
  * 源文件：design/tokens.json
  * 重新生成：python3 build_tokens.py
  */
-object LunarColorTokens {
+object EmbyColorTokens {
 
     // ============ base ============
-    val bgDark = Color(0xFF07080B)
+    val bgDark = Color(0xFF000000)
     val bgLight = Color(0xFFF4F5F8)
 
     val bgElevatedDark = Color(0xFF0C0E13)
     val bgElevatedLight = Color(0xFFFFFFFF)
 
-    val cardDark = Color(0xFF14171E)
+    val cardDark = Color(0xFF0A0A0C)
     val cardLight = Color(0xFFFFFFFF)
 
-    val cardHighDark = Color(0xFF1B1F28)
+    val cardHighDark = Color(0xFF121216)
     val cardHighLight = Color(0xFFEEF0F5)
 
-    val lineDark = Color(0x14FFFFFF)
+    val lineDark = Color(0x0FFFFFFF)
     val lineLight = Color(0x140C1018)
 
-    val lineStrongDark = Color(0x24FFFFFF)
+    val lineStrongDark = Color(0x1AFFFFFF)
     val lineStrongLight = Color(0x240C1018)
 
     val scrimDark = Color(0x80000000)
@@ -33,13 +33,13 @@ object LunarColorTokens {
 
 
     // ============ text ============
-    val primaryDark = Color(0xFFF2F4F8)
+    val primaryDark = Color(0xFFFAFAFA)
     val primaryLight = Color(0xFF12151C)
 
-    val secondaryDark = Color(0xFF9AA3B2)
+    val secondaryDark = Color(0xFF8A8A90)
     val secondaryLight = Color(0xFF5B6474)
 
-    val tertiaryDark = Color(0xFF6A7385)
+    val tertiaryDark = Color(0xFF5A5A62)
     val tertiaryLight = Color(0xFF8A93A3)
 
     val disabledDark = Color(0xFF4A5262)
@@ -61,18 +61,18 @@ object LunarColorTokens {
 
 
     // ============ accent ============
-    val accentAmber = Color(0xFFFFB648)
-    val accentAmberOn = Color(0xFF20160A)
-    val accentAmberSoft = Color(0x29FFB648)
-    val accentSky = Color(0xFF5EB8FF)
-    val accentSkyOn = Color(0xFF0A1A26)
-    val accentSkySoft = Color(0x295EB8FF)
-    val accentMint = Color(0xFF4FE0A8)
-    val accentMintOn = Color(0xFF08201A)
-    val accentMintSoft = Color(0x294FE0A8)
-    val accentRose = Color(0xFFFF7A90)
-    val accentRoseOn = Color(0xFF26090E)
-    val accentRoseSoft = Color(0x29FF7A90)
+    val accentSlate = Color(0xFF8FA3BF)
+    val accentSlateOn = Color(0xFF0A0E14)
+    val accentSlateSoft = Color(0x298FA3BF)
+    val accentSilver = Color(0xFFC8CDD6)
+    val accentSilverOn = Color(0xFF14171E)
+    val accentSilverSoft = Color(0x29C8CDD6)
+    val accentSand = Color(0xFFD4C4A8)
+    val accentSandOn = Color(0xFF1A1610)
+    val accentSandSoft = Color(0x29D4C4A8)
+    val accentSage = Color(0xFF9DB5A0)
+    val accentSageOn = Color(0xFF0E1A12)
+    val accentSageSoft = Color(0x299DB5A0)
     val accentViolet = Color(0xFFA992FF)
     val accentVioletOn = Color(0xFF150A26)
     val accentVioletSoft = Color(0x29A992FF)

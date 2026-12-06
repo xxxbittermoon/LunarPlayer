@@ -7,7 +7,7 @@ import androidx.compose.animation.core.LinearEasing
 /**
  * 自动生成，请勿手改。源文件：design/tokens.json
  */
-object LunarMotion {
+object EmbyMotion {
 
     // ============ 时长（毫秒）============
     const val durInstant = 100

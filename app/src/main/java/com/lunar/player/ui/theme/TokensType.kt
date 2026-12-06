@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.sp
 /**
  * 自动生成，请勿手改。源文件：design/tokens.json
  */
-val LunarTypography = Typography(
+val EmbyTypography = Typography(
     // 页面大标题
     headlineLarge = TextStyle(
         fontSize = 28.sp,

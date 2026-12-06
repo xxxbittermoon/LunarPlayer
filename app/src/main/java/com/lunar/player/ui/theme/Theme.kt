@@ -11,8 +11,13 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * 项目自定义色板。Material3 的 ColorScheme 装不下我们的语义，
- * 所以额外提供一层 LunarColors，通过 CompositionLocal 注入。
+ * LunarPlayer 色板（v7 设计语言）。
+ *
+ * 与 HTML 原型 design/app.html 完全一致：
+ * - 纯黑底 #000000
+ * - 雾蓝强调 #8FA3BF
+ * - 三级文字 FAFAFA / 8A8A90 / 5A5A62
+ * - 发丝线 6% / 10%
  */
 @Immutable
 data class LunarColors(
@@ -25,6 +30,7 @@ data class LunarColors(
     val textPrimary: Color,
     val textSecondary: Color,
     val textTertiary: Color,
+    val textDisabled: Color,
     val accent: Color,
     val onAccent: Color,
     val accentSoft: Color,
@@ -34,44 +40,46 @@ data class LunarColors(
 )
 
 private val DarkColors = LunarColors(
-    bg = BgDark,
-    bgElevated = BgElevatedDark,
-    card = CardDark,
-    cardHigh = CardHighDark,
-    line = LineDark,
-    lineStrong = LineStrongDark,
-    textPrimary = TextPriDark,
-    textSecondary = TextSecDark,
-    textTertiary = TextTerDark,
-    accent = AccentPalette.Amber.accent,
-    onAccent = AccentPalette.Amber.onAccent,
-    accentSoft = AccentPalette.Amber.soft,
-    danger = Danger,
-    success = Success,
+    bg = Color(0xFF000000),
+    bgElevated = Color(0xFF0C0E13),
+    card = Color(0xFF0A0A0C),
+    cardHigh = Color(0xFF121216),
+    line = Color(0x0FFFFFFF),
+    lineStrong = Color(0x1AFFFFFF),
+    textPrimary = Color(0xFFFAFAFA),
+    textSecondary = Color(0xFF8A8A90),
+    textTertiary = Color(0xFF5A5A62),
+    textDisabled = Color(0xFF4A5262),
+    accent = Color(0xFF8FA3BF),
+    onAccent = Color(0xFF0A0E14),
+    accentSoft = Color(0x298FA3BF),
+    danger = Color(0xFFFF5F57),
+    success = Color(0xFF41D68A),
     isDark = true,
 )
 
 private val LightColors = LunarColors(
-    bg = BgLight,
-    bgElevated = BgElevatedLight,
-    card = CardLight,
-    cardHigh = CardHighLight,
-    line = LineLight,
-    lineStrong = LineStrongLight,
-    textPrimary = TextPriLight,
-    textSecondary = TextSecLight,
-    textTertiary = TextTerLight,
-    accent = AccentPalette.Amber.accent,
-    onAccent = AccentPalette.Amber.onAccent,
-    accentSoft = AccentPalette.Amber.soft,
-    danger = Danger,
-    success = Success,
+    bg = Color(0xFFF4F5F8),
+    bgElevated = Color(0xFFFFFFFF),
+    card = Color(0xFFFFFFFF),
+    cardHigh = Color(0xFFEEF0F5),
+    line = Color(0x140C1018),
+    lineStrong = Color(0x240C1018),
+    textPrimary = Color(0xFF12151C),
+    textSecondary = Color(0xFF5B6474),
+    textTertiary = Color(0xFF8A93A3),
+    textDisabled = Color(0xFFB8BFC9),
+    accent = Color(0xFF5E7A99),
+    onAccent = Color(0xFFFFFFFF),
+    accentSoft = Color(0x1A5E7A99),
+    danger = Color(0xFFE5484D),
+    success = Color(0xFF30A46C),
     isDark = false,
 )
 
 val LocalLunarColors = staticCompositionLocalOf { DarkColors }
 
-/** 便捷访问：LunarTheme.colors.textPrimary */
+/** 便捷访问 */
 object LunarTheme {
     val colors: LunarColors
         @Composable get() = LocalLunarColors.current
@@ -81,16 +89,10 @@ object LunarTheme {
 
 @Composable
 fun LunarTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    accent: AccentPalette = AccentPalette.Amber,
+    darkTheme: Boolean = true,   // v7 默认纯黑，跟随系统留到 M5
     content: @Composable () -> Unit,
 ) {
-    val base = if (darkTheme) DarkColors else LightColors
-    val colors = base.copy(
-        accent = accent.accent,
-        onAccent = accent.onAccent,
-        accentSoft = accent.soft,
-    )
+    val colors = if (darkTheme) DarkColors else LightColors
 
     val m3Scheme = if (darkTheme) {
         darkColorScheme(

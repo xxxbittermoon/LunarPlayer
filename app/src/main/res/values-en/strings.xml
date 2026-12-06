@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LunarPlayer</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_servers">Servers</string>
+    <string name="nav_records">Records</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_play">Play</string>
+    <string name="action_continue_play">Resume</string>
+    <string name="action_detail">Details</string>
+    <string name="action_all">All</string>
+    <string name="action_retry">Retry</string>
+    <string name="section_continue_watching">Continue Watching</string>
+    <string name="section_my_media">My Media</string>
+    <string name="capsule_all_libraries">All Libraries</string>
+</resources>

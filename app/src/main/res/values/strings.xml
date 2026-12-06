@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LunarPlayer</string>
+    <string name="nav_home">首页</string>
+    <string name="nav_servers">服务器</string>
+    <string name="nav_records">记录</string>
+    <string name="nav_settings">设置</string>
+    <string name="action_play">播放</string>
+    <string name="action_continue_play">继续播放</string>
+    <string name="action_detail">详情</string>
+    <string name="action_all">全部</string>
+    <string name="action_retry">重试</string>
+    <string name="section_continue_watching">继续观看</string>
+    <string name="section_my_media">我的媒体</string>
+    <string name="capsule_all_libraries">全部媒体库</string>
+</resources>
